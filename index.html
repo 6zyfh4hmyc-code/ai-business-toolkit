@@ -8,7 +8,7 @@
 <nav><select id="lang" aria-label="Language / اللغة / Langue"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select>
 <button id="theme" aria-label="Theme">◐</button></nav></div></header>
 <main class="wrap">
-<section class="intro"><div><small id="tag"></small><h1 id="title"></h1><p id="sub"></p><a id="jump" href="#planner"></a></div>
+<section class="intro"><div><small id="tag"></small><h1 id="title"></h1><p id="sub"></p><div class="links"><a id="jump" href="#planner"></a><a id="goCalc" href="#pricing"></a><a id="goIdeas" href="#ideas"></a></div></div>
 <div class="art" aria-hidden="true"><b></b><b></b><b>✦</b></div></section>
 <div id="tasks"></div>
 <div class="grid">
@@ -19,7 +19,7 @@
 <label><span id="ld"></span><textarea id="details" maxlength="1200" rows="3" dir="auto"></textarea></label>
 <div class="pair"><label><span id="lf"></span><select id="format"></select></label>
 <label><span id="lt"></span><select id="tone"></select></label></div>
-<button id="clear"></button>
+<button id="clear"></button> <button hidden id="undo"></button>
 </section>
 <section class="panel preview">
 <div class="row"><h2 id="result"></h2><small id="live"></small></div>
@@ -35,9 +35,26 @@
 <div id="days"></div>
 </section>
 <dialog id="manual"><label><span id="manualText"></span><textarea rows="8" readonly id="selection"></textarea></label><form method="dialog"><button>OK</button></form></dialog>
+<section id="pricing" class="panel">
+<div class="row"><h2 id="calcTitle"></h2><button id="resetCalc"></button></div>
+<p id="calcHelp"></p>
+<div id="numbers"><label><span id="currencyLabel"></span><select id="currency"><option>USD</option><option>DZD</option><option>EUR</option></select></label></div>
+<div id="metrics" aria-live="polite"></div>
+<p id="calcNote" role="status"></p>
+</section>
+<section id="ideas" class="panel">
+<h2 id="ideasTitle"></h2><p id="ideasHelp"></p>
+<div class="pair">
+<label><span id="sectorLabel"></span><select id="sector"></select></label>
+<label><span id="kindLabel"></span><select id="kind"></select></label>
+</div>
+<article aria-live="polite"><h3 id="offer"></h3><small id="testLabel"></small><p id="trial"></p></article>
+<button id="applyIdea"></button>
+</section>
 <footer class="row"><span id="privacy"></span><a href="https://github.com/6zyfh4hmyc-code/ai-business-toolkit">GitHub ↗</a></footer>
 </main>
 <script src="templates.js"></script>
 <script src="planner.js"></script>
+<script src="business.js"></script>
 <script src="app.js"></script>
 </html>

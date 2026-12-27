@@ -94,6 +94,7 @@ function translate(){
  choose(task,Number(el('format').value));
  if(example) fill(sampleData());
  drawWeek();
+ translateBusiness();
 }
 el('lang').onchange=translate;
 el('theme').onclick=()=>document.documentElement.classList.toggle('dark');
@@ -193,6 +194,91 @@ el('export').onclick=()=>{
  link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
+const exampleNumbers=[15,2,5,0.5,20,30,40];
+const inputs=exampleNumbers.map((value,i)=>{
+ const label=document.createElement('label');
+ const input=document.createElement('input');
+ input.id='amount'+i;
+ input.type='number';
+ input.required=true;
+ input.min=i===4?'1':'0';
+ input.max=({2:'99.99',4:'100000',6:'100'})[i]||'10000000';
+ input.step=i===4?'1':'0.01';
+ input.inputMode=i===4?'numeric':'decimal';
+ input.value=value;
+ label.append(document.createElement('span'),input);
+ el('numbers').append(label);
+ input.oninput=calculate;
+ return input;
+});
+function calculate(){
+ const words=businessText[lang];
+ const metrics=el('metrics');
+ metrics.replaceChildren();
+ const args=inputs.map((field,i)=>Math.round(field.valueAsNumber*(i===4?1:100)));
+ const data=inputs.every(f=>f.validity.valid)&&estimate(args);
+ const note=el('calcNote');
+ if(!data){
+   note.textContent=words.invalid;
+   return;
+ }
+ const money=new Intl.NumberFormat(lang,{style:'currency',currency:el('currency').value,currencyDisplay:'code'});
+ const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
+ const list=[data.revenue,data.profit,data.margin,data.breakEven,data.target];
+ list.forEach((value,i)=>{
+   const box=document.createElement('div');
+   const amount=document.createElement('output');
+   amount.id='metric'+i;
+   amount.textContent=value===null?'—':i===2?percent.format(value/100):i===3?value.toLocaleString(lang):money.format(value);
+   box.append(words.results[i],amount);
+   metrics.append(box);
+ });
+ note.textContent=[data.target===null?(args[2]+args[6]>=10000?words.limit:words.zero):'',data.breakEven===null?words.loss:''].filter(Boolean).join(' ');
+}
+el('resetCalc').onclick=()=>{
+ inputs.forEach((input,i)=>input.value=exampleNumbers[i]);
+ el('currency').value='USD';
+ calculate();
+};
+el('currency').onchange=calculate;
+function ideaData(){
+ const row=businessText[lang].offers[el('sector').selectedIndex];
+ return [row[el('kind').selectedIndex+1],row[0],row[4]];
+}
+function showIdea(){
+ const [title,,test]=ideaData();
+ el('offer').textContent=title;
+ el('trial').textContent=test;
+}
+el('sector').onchange=el('kind').onchange=showIdea;
+let previousBrief;
+el('applyIdea').onclick=()=>{
+ if(values().some(Boolean)&&!confirm(businessText[lang].replace)) return;
+ previousBrief={data:values(),task,format:el('format').selectedIndex};
+ choose(2,1);
+ fill(ideaData());
+ el('undo').hidden=false;
+ el('business').focus();
+};
+el('undo').onclick=()=>{
+ choose(previousBrief.task,previousBrief.format);
+ fill(previousBrief.data);
+ previousBrief=null;
+ el('undo').hidden=true;
+ el('business').focus();
+};
+function translateBusiness(){
+ const words=businessText[lang];
+ const labels={calcTitle:'title',calcHelp:'help',resetCalc:'reset',currencyLabel:'currency',ideasTitle:'ideas',ideasHelp:'intro',sectorLabel:'sector',kindLabel:'kind',testLabel:'test',applyIdea:'use',undo:'undo'};
+ for(const [id,key] of Object.entries(labels)) el(id).textContent=words[key];
+ el('goCalc').textContent=words.title+' ↓';
+ el('goIdeas').textContent=words.ideas+' ↓';
+ inputs.forEach((input,i)=>input.previousElementSibling.textContent=words.fields[i]);
+ options('sector',words.offers.map(row=>row[0]),Number(el('sector').value));
+ options('kind',words.types,Number(el('kind').value));
+ showIdea();
+ calculate();
+}
 const preferred=navigator.language.split('-')[0];
 el('lang').value=Object.hasOwn(ui,preferred)?preferred:'en';
 translate();

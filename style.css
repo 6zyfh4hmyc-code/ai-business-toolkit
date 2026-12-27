@@ -68,3 +68,22 @@ dialog::backdrop{background:#17143699}
  #days textarea{grid-column:1/-1;grid-row:2;min-height:108px}
  #days button{max-width:132px}
 }
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.links a,#jump{margin:0;font-size:15px;font-weight:650;text-underline-offset:4px;white-space:normal}
+#pricing,#ideas{margin-top:20px;scroll-margin:12px}
+#pricing .row{flex-wrap:wrap}
+#pricing p,#ideasHelp{font-size:14px;margin-top:10px}
+#numbers,#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}
+#numbers label{display:flex;flex-direction:column;justify-content:end}
+#metrics{margin-top:22px;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#metrics div,article{padding:16px;background:var(--tint);border-radius:14px;font-size:14px;overflow-wrap:anywhere}
+#metrics div:nth-child(2),#applyIdea{background:#292449;color:white}
+output{display:block;font-size:19px;font-weight:700;margin-top:6px}
+#calcNote{color:var(--violet)}
+#numbers input:invalid{border-color:#c65959}
+article{margin:18px 0}
+article h3{margin:0 0 12px;font-size:20px}
+article p{color:var(--ink);font-size:16px}
+#undo{font-size:13px}
+@media(max-width:900px){#numbers,#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#metrics div:last-child{grid-column:1/-1}}
+@media(max-width:500px){#ideas .pair{display:block}#metrics div{padding:10px}output{font-size:16px}.links{gap:8px 14px}.links a,#jump{font-size:14px}}
