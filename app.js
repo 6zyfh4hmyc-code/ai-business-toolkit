@@ -1,0 +1,124 @@
+const ui={
+ en:{
+ tag:'Small business tools',title:'Prompt Studio',sub:'Choose a task, add the facts and take your prompt to any AI assistant.',
+ brief:'Your brief',sample:'Try an example',lf:'Format',clear:'Clear fields',result:'Your prompt',live:'Live',
+ copy:'Copy prompt',save:'Save .txt',privacy:'Your inputs stay on this device.',theme:'Change theme',
+ hint:'Replace the brackets before using your prompt.',ready:'Paste into your AI assistant and review its answer.',ok:'Copied!',manual:'Text selected. Use your device’s Copy command.',
+ demo:['Louz Café, Sétif','Students near campus','Iced latte for 350 DZD, available weekdays from 2 to 5 pm.']
+ },
+ ar:{
+ tag:'أدوات للمشاريع الصغيرة',title:'استوديو البرومبتات',sub:'اختار المهمة وعمّر الخانات، ثم انسخ البرومبت لأي مساعد ذكاء اصطناعي.',
+ brief:'تفاصيل مشروعك',sample:'جرّب مثالًا',lf:'الصيغة',clear:'مسح الحقول',result:'البرومبت تاعك',live:'مباشر',
+ copy:'نسخ البرومبت',save:'حفظ .txt',privacy:'المعلومات اللي تدخلها تبقى في جهازك.',theme:'تغيير المظهر',
+ hint:'عوّض الكلمات بين المعقوفات بمعلومات مشروعك قبل الاستعمال.',ready:'الصق البرومبت في مساعدك وراجع الإجابة.',ok:'تم النسخ!',manual:'تم تحديد النص. اختار نسخ من جهازك.',
+ demo:['مقهى لوز، سطيف','طلبة الجامعة القريبة','لاتيه مثلّج بـ 350 دج، من 2 حتى 5 مساءً خلال أيام الأسبوع الدراسي.']
+ },
+ fr:{
+ tag:'Outils pour petites entreprises',title:'Studio de prompts',sub:'Choisissez une tâche, précisez les faits et copiez le prompt dans votre assistant IA.',
+ brief:'Votre projet',sample:'Voir un exemple',lf:'Format',clear:'Effacer les champs',result:'Votre prompt',live:'En direct',
+ copy:'Copier le prompt',save:'Fichier .txt',privacy:'Vos saisies restent sur cet appareil.',theme:'Changer de thème',
+ hint:'Remplacez les champs entre crochets avant utilisation.',ready:'Collez le prompt dans votre assistant IA et vérifiez la réponse.',ok:'Copié !',manual:'Texte sélectionné. Utilisez la commande Copier.',
+ demo:['Café Louz, Sétif','Étudiants du campus voisin','Latte glacé à 350 DZD en semaine de 14 h à 17 h.']
+ }
+};
+const icons=[
+ 'M3 7 12 2 21 7V17L12 22 3 17ZM3 7 12 12 21 7M12 12V22M8 5 17 9',
+ 'M3 4H21V17H10L4 21V17H3ZM8 9H16M8 13H12',
+ 'M3 10H8L20 4V20L8 15H3ZM8 10V15L10 21H6L5 15',
+ 'M3 14V11A9 9 0 0 1 21 11V16Q21 21 14 21M3 12H7V18H3ZM21 12H17V18H21',
+ 'M2 5H22V19H2ZM2 5 12 13 22 5',
+ 'M9 2H15V8H9ZM12 8V12M5 16V12H19V16M2 16H8V22H2ZM16 16H22V22H16Z'
+];
+const el=id=>document.getElementById(id);
+const fields=['business','audience','details'].map(el);
+const values=()=>fields.map(input=>input.value);
+let lang='en',task=0;
+function render(){
+ const data=values();
+ el('output').textContent=build(lang,task,Number(el('format').value),Number(el('tone').value),data);
+ el('status').textContent=data.every(x=>x.trim())?ui[lang].ready:ui[lang].hint;
+}
+function options(id,list,index){
+ el(id).replaceChildren(...list.map((name,i)=>new Option(name,i)));
+ el(id).selectedIndex=index;
+}
+const cases={
+ en:['A student reports being charged twice for a latte. The team must check the receipt first.','Collect café preorders from a form. Check duplicates and ask staff before confirming pickup.'],
+ fr:['Un étudiant signale un double paiement pour un latte. L’équipe doit vérifier le reçu.','Collecter les précommandes par formulaire. Détecter les doublons et faire valider le retrait par le personnel.'],
+ ar:['قال طالب إن ثمن اللاتيه تحسب عليه مرتين. لازم الفريق يراجع الوصل أولًا.','اجمع طلبات المقهى المسبقة عبر استمارة. تحقّق من التكرار وخذ موافقة العامل قبل تأكيد الاستلام.']
+};
+function sampleData(){
+ const data=ui[lang].demo.slice();
+ if(task===3||task===5) data[2]=cases[lang][task===3?0:1];
+ return data;
+}
+function isSample(){
+ const current=sampleData();
+ return values().every((v,i)=>v===current[i]);
+}
+function choose(index,format=0){
+ const refresh=isSample();
+ task=index;
+ Array.from(el('tasks').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',i===task));
+ const row=templates[lang][task];
+ options('format',[row[1],row[3],row[5]],format);
+ fields[2].placeholder=sampleData()[2];
+ if(refresh) fill(sampleData());
+ render();
+}
+function fill(data){
+ fields.forEach((input,i)=>input.value=data[i]);
+ render();
+}
+function translate(){
+ const example=isSample();
+ lang=el('lang').value;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ const words=ui[lang];
+ for(const key of ['tag','title','sub','brief','sample','lf','clear','result','live','copy','save','privacy']){
+   el(key).textContent=words[key];
+ }
+ el('theme').setAttribute('aria-label',words.theme);
+ ['lb','la','ld','lt'].forEach((key,i)=>el(key).textContent=settings[lang][i]);
+ fields.forEach((input,i)=>input.placeholder=words.demo[i]);
+ el('tasks').replaceChildren(...templates[lang].map(([name],i)=>{
+   const btn=document.createElement('button');
+   btn.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>';
+   btn.append(name);
+   btn.onclick=()=>choose(i);
+   return btn;
+ }));
+ options('tone',settings[lang].slice(4,7),Number(el('tone').value));
+ choose(task,Number(el('format').value));
+ if(example) fill(sampleData());
+}
+el('lang').onchange=translate;
+el('theme').onclick=()=>document.documentElement.classList.toggle('dark');
+el('sample').onclick=()=>fill(sampleData());
+el('clear').onclick=()=>{fill(['','','']); fields[0].focus()};
+for(const input of [...fields,el('tone'),el('format')]) input.oninput=render;
+el('copy').onclick=async()=>{
+ const output=el('output');
+ try{
+   await navigator.clipboard.writeText(output.textContent);
+   el('status').textContent=ui[lang].ok;
+ }catch{
+   const range=document.createRange();
+   range.selectNodeContents(output);
+   const selection=window.getSelection();
+   selection.removeAllRanges();
+   selection.addRange(range);
+   el('status').textContent=ui[lang].manual;
+ }
+};
+el('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([el('output').textContent],{type:'text/plain;charset=utf-8'}));
+ link.download='prompt-'+lang+'.txt';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+const preferred=navigator.language.split('-')[0];
+el('lang').value=Object.hasOwn(ui,preferred)?preferred:'en';
+translate();
