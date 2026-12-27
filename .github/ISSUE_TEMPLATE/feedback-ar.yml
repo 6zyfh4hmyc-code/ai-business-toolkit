@@ -1,0 +1,46 @@
+name: العربية · ملاحظات على الأدوات
+description: شارك نتيجة تجربة أو مشكلة أو اقتراحًا.
+title: '[AR] '
+body:
+- type: markdown
+  attributes:
+    value: ملاحظاتك علنية. استعمل أرقامًا وهمية وتجنب المعلومات الخاصة.
+- type: dropdown
+  id: tool
+  attributes:
+    label: أي أداة جرّبت؟
+    options:
+    - لوحة التحكم
+    - استوديو البرومبتات
+    - المخطط الأسبوعي
+    - التسعير
+    - أفكار المشاريع
+    - المشاركة
+    - أخرى
+  validations:
+    required: true
+- type: textarea
+  id: goal
+  attributes:
+    label: ماذا كنت تريد أن تفعل؟
+  validations:
+    required: true
+- type: textarea
+  id: experience
+  attributes:
+    label: ماذا حدث؟
+    description: اذكر الخطوات والنتيجة التي كنت تتوقعها.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: ما الذي يسهّل عليك الاستعمال؟
+  validations:
+    required: false
+- type: input
+  id: device
+  attributes:
+    label: الجهاز والمتصفح (اختياري)
+  validations:
+    required: false

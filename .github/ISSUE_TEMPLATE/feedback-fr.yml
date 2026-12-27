@@ -1,0 +1,47 @@
+name: Français · Votre avis
+description: Décrivez un essai, un problème ou une suggestion.
+title: '[FR] '
+body:
+- type: markdown
+  attributes:
+    value: Votre avis sera public. Utilisez des données fictives et évitez les informations
+      privées.
+- type: dropdown
+  id: tool
+  attributes:
+    label: Quel outil avez-vous essayé ?
+    options:
+    - Tableau de bord
+    - Studio de prompts
+    - Calendrier
+    - Tarification
+    - Idées de projets
+    - Partage
+    - Autre
+  validations:
+    required: true
+- type: textarea
+  id: goal
+  attributes:
+    label: Quel était votre objectif ?
+  validations:
+    required: true
+- type: textarea
+  id: experience
+  attributes:
+    label: Que s’est-il passé ?
+    description: Précisez les étapes et le résultat attendu.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: Quelle amélioration vous aiderait ?
+  validations:
+    required: false
+- type: input
+  id: device
+  attributes:
+    label: Appareil et navigateur (facultatif)
+  validations:
+    required: false

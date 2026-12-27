@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- Added language-specific links, feedback forms, and Arabic and French guides.
 - Added a price comparison dashboard, cost breakdown, page metadata, sitemap and robots file.
 - Added a profit and pricing calculator and 12 business ideas in three languages.
 

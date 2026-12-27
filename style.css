@@ -129,3 +129,10 @@ article p{color:var(--ink);font-size:16px}
 @media(max-width:840px){#charts:not([hidden]){grid-template-columns:minmax(0,1fr)}.sim{padding:18px}}
 @media(max-width:520px){.sim{padding:14px}#bars{gap:2px}#bars button{font-size:12px;padding-inline:0;grid-template-rows:1fr 105px 1fr}#selectionRow{font-size:14px}#dashHeading{gap:12px}.shortcuts{gap:10px 16px}.shortcuts a,#jump{font-size:13px}#mix{padding:16px}}
 @media(max-width:520px){.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.shortcuts a{display:flex;align-items:center;min-height:38px}}
+#share{margin-top:20px}
+#share .row,#share .pair{flex-wrap:wrap}
+#shareInfo,#shareURL{display:block;margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+#share .pair{margin-top:14px}
+#destination{max-width:100%;font-size:16px}
+#copyLink{background:var(--violet);color:var(--paper)}
+#share a{white-space:normal;overflow-wrap:anywhere}
