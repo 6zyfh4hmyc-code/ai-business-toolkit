@@ -1,6 +1,7 @@
 # Changes
 
 ## Unreleased
+- Added a price comparison dashboard, cost breakdown, page metadata, sitemap and robots file.
 - Added a profit and pricing calculator and 12 business ideas in three languages.
 
 - Added a seven-day social content planner with editable ideas, individual prompts and CSV export.

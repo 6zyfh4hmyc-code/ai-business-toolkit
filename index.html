@@ -2,13 +2,44 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt Studio · AI Business Toolkit</title>
+<title>AI Business Toolkit | Profit Calculator &amp; Content Planner</title>
+<meta name="description" content="Compare prices, calculate profit, plan a week of content and build AI prompts for a small business in English, French or Arabic. No account required.">
+<link rel="canonical" href="https://ai-business-toolkit-beta.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Business Toolkit | Profit Calculator &amp; Content Planner">
+<meta property="og:description" content="Try different prices, check costs and prepare a week of social posts in three languages.">
+<meta property="og:url" content="https://ai-business-toolkit-beta.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235b42cc'/%3E%3Cpath fill='white' d='M16 3Q17 15 29 16Q17 17 16 29Q15 17 3 16Q15 15 16 3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <header><div class="wrap row"><strong><i></i> AI Business Toolkit</strong>
 <nav><select id="lang" aria-label="Language / اللغة / Langue"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select>
 <button id="theme" aria-label="Theme">◐</button></nav></div></header>
 <main class="wrap">
-<section class="intro"><div><small id="tag"></small><h1 id="title"></h1><p id="sub"></p><div class="links"><a id="jump" href="#planner"></a><a id="goCalc" href="#pricing"></a><a id="goIdeas" href="#ideas"></a></div></div>
+<section id="dashboard" aria-labelledby="dashTitle">
+<div class="row" id="dashHeading"><h1 id="dashTitle">Business dashboard</h1><a href="#pricing" id="edit">Edit inputs</a></div>
+<nav class="shortcuts">
+<a id="toStudio" href="#studio">Prompt Studio</a>
+<a id="jump" href="#planner">Weekly planner</a>
+<a id="goCalc" href="#pricing">Profit calculator</a>
+<a id="goIdeas" href="#ideas">Business ideas</a>
+</nav>
+<noscript>Enable JavaScript to compare selling prices, build prompts and export your weekly plan. Calculations run in this browser.</noscript>
+<p id="badData" role="status"></p>
+<div id="charts">
+<section class="sim">
+<div class="row"><small id="dashTag"></small><span id="exampleFlag"></span></div>
+<h2 id="chartTitle">Estimated profit by selling price</h2>
+<p id="guide"></p>
+<div id="bars" role="group" aria-labelledby="chartTitle"></div>
+<div class="row" id="selectionRow"><span id="selectedPrice"></span><button id="adopt"></button></div>
+</section>
+<section class="panel" id="mix" aria-live="polite">
+<div class="row"><h2 id="mixTitle">Cost breakdown</h2><span id="volume"></span></div>
+<div class="donut"><div><span id="totalLabel"></span><output id="totalCosts"></output></div></div>
+<div id="legend"></div>
+<div class="row" id="salesRow"><span id="salesLabel"></span><output id="sales"></output></div>
+</section></div></section>
+<section class="intro" id="studio"><div><small id="tag"></small><h2 id="title">Prompt Studio</h2><p id="sub"></p></div>
 <div class="art" aria-hidden="true"><b></b><b></b><b>✦</b></div></section>
 <div id="tasks"></div>
 <div class="grid">
@@ -51,10 +82,11 @@
 <article aria-live="polite"><h3 id="offer"></h3><small id="testLabel"></small><p id="trial"></p></article>
 <button id="applyIdea"></button>
 </section>
-<footer class="row"><span id="privacy"></span><a href="https://github.com/6zyfh4hmyc-code/ai-business-toolkit">GitHub ↗</a></footer>
+<footer class="row"><a id="backTop" href="#dashboard">Dashboard</a><span id="privacy"></span><a href="https://github.com/6zyfh4hmyc-code/ai-business-toolkit">GitHub ↗</a></footer>
 </main>
 <script src="templates.js"></script>
 <script src="planner.js"></script>
 <script src="business.js"></script>
+<script src="dashboard.js"></script>
 <script src="app.js"></script>
 </html>

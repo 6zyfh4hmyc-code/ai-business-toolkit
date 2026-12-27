@@ -211,12 +211,86 @@ const inputs=exampleNumbers.map((value,i)=>{
  input.oninput=calculate;
  return input;
 });
+function renderDashboard(args,data){
+ const w=dashWords[lang];
+ const labels={dashTitle:'heading',edit:'change',dashTag:'tag',chartTitle:'label',guide:'guide',mixTitle:'breakdown',totalLabel:'total',backTop:'back'};
+ for(const [id,key] of Object.entries(labels)) el(id).textContent=w[key];
+ el('toStudio').textContent=ui[lang].title+' ↓';
+ document.title='AI Business Toolkit | '+businessText[lang].title+' · '+plannerText[lang].title;
+ document.querySelector('meta[name="description"]').content=w.summary;
+ el('badData').textContent=data?'':w.invalid;
+ el('charts').hidden=!data;
+ if(!data) return;
+ const words=businessText[lang];
+ const currency=el('currency').value;
+ el('chartTitle').textContent=w.label+' ('+currency+')';
+ const money=new Intl.NumberFormat(lang,{style:'currency',currency,currencyDisplay:'code'});
+ const number=new Intl.NumberFormat(lang,{minimumFractionDigits:2,maximumFractionDigits:2});
+ const rows=scenarios(args);
+ const base=rows.findIndex(row=>row.delta===0);
+ const minimum=Math.min(0,...rows.map(row=>row.profit));
+ const maximum=Math.max(0,...rows.map(row=>row.profit));
+ const range=maximum-minimum||1;
+ const baseline=-minimum/range*100;
+ el('exampleFlag').textContent=inputs.every((input,i)=>input.valueAsNumber===exampleNumbers[i])?w.source:w.custom;
+ el('volume').textContent=w.volume+' · '+args[4].toLocaleString(lang);
+ el('salesLabel').textContent=words.results[0];
+ const buttons=rows.map((row,i)=>{
+   const button=document.createElement('button');
+   const value=document.createElement('span');
+   value.textContent=number.format(row.profit);
+   const plot=document.createElement('span');
+   plot.className='plot';
+   plot.style.setProperty('--zero',baseline+'%');
+   const bar=document.createElement('span');
+   bar.style.height=Math.abs(row.profit)/range*100+'%';
+   bar.style.bottom=(baseline+Math.min(0,row.profit)/range*100)+'%';
+   if(row.profit<0) bar.className='negative';
+   plot.append(bar);
+   const label=document.createElement('span');
+   label.textContent=number.format(row.cents/100);
+   const description=words.fields[0]+' '+money.format(row.cents/100)+' · '+words.results[1]+' '+money.format(row.profit);
+   button.setAttribute('aria-label',description);
+   button.title=description;
+   button.append(value,plot,label);
+   button.onclick=()=>selectPrice(i);
+   return button;
+ });
+ el('bars').replaceChildren(...buttons);
+ function selectPrice(index){
+   const row=rows[index];
+   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===index));
+   el('selectedPrice').textContent=words.results[1]+' · '+money.format(row.profit);
+   el('adopt').disabled=index===base;
+   el('adopt').textContent=index===base?w.current:w.apply;
+   el('adopt').onclick=()=>{
+     inputs[0].value=(row.cents/100).toFixed(2);
+     calculate();
+     el('bars').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+   };
+   const total=row.costs.reduce((sum,c)=>sum+c,0);
+   const stops=row.costs.map(c=>total?100*c/total:0);
+   const ring=document.querySelector('.donut');
+   ring.style.background=total?'conic-gradient(var(--product) 0 '+stops[0]+'%,var(--fees) 0 '+(stops[0]+stops[1])+'%,var(--fixed) 0)':'var(--edge)';
+   el('totalCosts').textContent=money.format(total);
+   el('sales').textContent=money.format(row.revenue);
+   el('legend').replaceChildren(...row.costs.map((cost,i)=>{
+     const item=document.createElement('div');
+     const value=document.createElement('span');
+     value.textContent=money.format(cost);
+     item.append(w.parts[i],value);
+     return item;
+   }));
+ }
+ selectPrice(base);
+}
 function calculate(){
  const words=businessText[lang];
  const metrics=el('metrics');
  metrics.replaceChildren();
  const args=inputs.map((field,i)=>Math.round(field.valueAsNumber*(i===4?1:100)));
  const data=inputs.every(f=>f.validity.valid)&&estimate(args);
+ renderDashboard(args,data);
  const note=el('calcNote');
  if(!data){
    note.textContent=words.invalid;

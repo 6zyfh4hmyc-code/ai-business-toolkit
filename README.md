@@ -6,6 +6,10 @@ Build a reusable prompt for a small business in English, العربية or fran�
 
 [Open the published version](https://ai-business-toolkit-beta.vercel.app) · [Suggest a feature or report an issue](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new)
 
+## Compare prices in the dashboard
+
+The initial figures are an example. Select **Edit inputs** to set your own volume, price and costs. Select a bar to preview a price and review the cost breakdown. **Use this price** updates the calculator. All scenarios assume the same unit sales. They do not predict demand.
+
 ## Check an idea and its price
 
 Select Business ideas and combine four audiences with three offer types. Each suggestion includes a first test. Use in brief opens a launch prompt. Restore previous brief returns to the original fields and format.
@@ -18,7 +22,7 @@ Open index.html, enter a brief or try the example, then follow **Plan a week**. 
 
 ## Try a 15-second café video
 
-1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and all four JavaScript files beside it.
+1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and all five JavaScript files beside it.
 2. Choose **Social → Try an example → Reel**. Change the sample price and hours to your own.
 3. Copy or save the prompt. Paste it into an assistant of your choice and check the result before sharing.
 
