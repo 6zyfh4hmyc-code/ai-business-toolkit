@@ -1,10 +1,27 @@
 # AI Business Toolkit
 
-Build a reusable prompt for a small business in English, العربية or français. Prompt Studio runs locally in a browser, with no sign-in, API key or installation.
+Compare prices, plan seven days of content and prepare AI prompts for your business. The tools run in your browser without an account or API key.
 
-![Prompt Studio showing a short video brief for a café in Sétif](docs/studio.webp)
+**[Open the dashboard](https://ai-business-toolkit-beta.vercel.app/?lang=en#dashboard)** · [بالعربية](https://ai-business-toolkit-beta.vercel.app/?lang=ar#dashboard) · [En français](https://ai-business-toolkit-beta.vercel.app/?lang=fr#dashboard)
 
-[Open the published version](https://ai-business-toolkit-beta.vercel.app) · [Suggest a feature or report an issue](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new)
+![Example dashboard showing USD 205 profit on 20 sales at USD 15](docs/dashboard.webp)
+
+## Try one task
+
+| Goal | Start here | What to check |
+| --- | --- | --- |
+| Compare prices | [Dashboard](https://ai-business-toolkit-beta.vercel.app/?lang=en#dashboard) | Select 18 instead of 15. Example profit changes from 205 to 262 USD at 20 sales. |
+| Plan a café video | [Prompt Studio](https://ai-business-toolkit-beta.vercel.app/?lang=en#studio) | Choose Social, Try an example and Reel. Copy the prompt for a 15-second video. |
+| Export seven prompts | [Weekly planner](https://ai-business-toolkit-beta.vercel.app/?lang=en#planner) | Complete the brief above the planner, choose a date and download the CSV. |
+| Explore an offer | [Business ideas](https://ai-business-toolkit-beta.vercel.app/?lang=en#ideas) | Choose a customer group and offer. Try the suggested first test. |
+
+[دليل بالعربية](docs/start-ar.md) · [Guide en français](docs/start-fr.md)
+
+## Share and give feedback
+
+[Copy a tool link](https://ai-business-toolkit-beta.vercel.app/#share) with only the language and tool. Exported files and prompts can contain your own details.
+
+What did you try, and where did you get stuck? Use fictional examples in public GitHub feedback. [English](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new?template=feedback-en.yml) · [العربية](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new?template=feedback-ar.yml) · [Français](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new?template=feedback-fr.yml)
 
 ## Compare prices in the dashboard
 
@@ -20,7 +37,9 @@ In Profit & pricing, enter your costs, fees, units sold and desired margin. The 
 
 Open index.html, enter a brief or try the example, then follow **Plan a week**. Choose any start date and personalize the seven suggested ideas. Copy individual prompts or download a CSV with dates, formats, ideas and complete prompts for Excel or Google Sheets. Each language keeps its own edits until the page closes. Export before reloading.
 
-## Try a 15-second café video
+## Use Prompt Studio offline
+
+![A café video prompt](docs/studio.webp)
 
 1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and all five JavaScript files beside it.
 2. Choose **Social → Try an example → Reel**. Change the sample price and hours to your own.

@@ -95,6 +95,7 @@ function translate(){
  if(example) fill(sampleData());
  drawWeek();
  translateBusiness();
+ updateShare();
 }
 el('lang').onchange=translate;
 el('theme').onclick=()=>document.documentElement.classList.toggle('dark');
@@ -353,6 +354,45 @@ function translateBusiness(){
  showIdea();
  calculate();
 }
-const preferred=navigator.language.split('-')[0];
+const outreach={
+ en:['Share a tool','Copy link','Give feedback on GitHub','The link includes only the tool and language. GitHub feedback is public. Use fictional examples.','Link copied'],
+ ar:['شارك أداة','نسخ الرابط','ابعث ملاحظاتك على GitHub','الرابط فيه غير الأداة واللغة. الملاحظات على GitHub علنية، استعمل أمثلة وهمية.','تم نسخ الرابط'],
+ fr:['Partager un outil','Copier le lien','Donner un avis sur GitHub','Le lien contient uniquement l’outil et la langue. Les avis sur GitHub sont publics. Utilisez des exemples fictifs.','Lien copié']
+};
+const destinations=['dashboard','studio','planner','pricing','ideas'];
+function updateShare(){
+ const words=outreach[lang];
+ const section=destinations.includes(el('destination').value)?el('destination').value:'dashboard';
+ const labels=[dashWords[lang].heading,ui[lang].title,plannerText[lang].title,businessText[lang].title,businessText[lang].ideas];
+ el('destination').replaceChildren(...labels.map((label,i)=>new Option(label,destinations[i])));
+ el('destination').value=section;
+ el('shareTitle').textContent=words[0];
+ el('copyLink').textContent=words[1];
+ el('feedback').textContent=words[2];
+ el('feedback').href='https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new?template=feedback-'+lang+'.yml';
+ el('shareInfo').textContent=words[3];
+ el('linkStatus').textContent='';
+ const url=new URL(document.querySelector('link[rel="canonical"]').href);
+ url.searchParams.set('lang',lang);
+ url.hash=section;
+ el('shareURL').textContent=url.href;
+ el('shareURL').href=url.href;
+}
+el('destination').onchange=updateShare;
+el('copyLink').onclick=async()=>{
+ const link=el('shareURL').href;
+ try{
+   await navigator.clipboard.writeText(link);
+   if(link===el('shareURL').href) el('linkStatus').textContent=outreach[lang][4];
+ }catch{
+   el('manualText').textContent=ui[lang].manual;
+   el('selection').value=link;
+   el('manual').showModal();
+   el('selection').select();
+ }
+};
+const requested=new URLSearchParams(location.search).get('lang');
+const preferred=Object.hasOwn(ui,requested)?requested:navigator.language.split('-')[0];
+
 el('lang').value=Object.hasOwn(ui,preferred)?preferred:'en';
 translate();

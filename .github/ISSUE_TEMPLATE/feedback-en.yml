@@ -1,0 +1,46 @@
+name: English · Product feedback
+description: Share a test result, a problem or a suggestion.
+title: '[EN] '
+body:
+- type: markdown
+  attributes:
+    value: This report will be public. Use fictional values and omit private information.
+- type: dropdown
+  id: tool
+  attributes:
+    label: Which tool did you try?
+    options:
+    - Dashboard
+    - Prompt Studio
+    - Weekly planner
+    - Pricing
+    - Business ideas
+    - Sharing
+    - Other
+  validations:
+    required: true
+- type: textarea
+  id: goal
+  attributes:
+    label: What were you trying to do?
+  validations:
+    required: true
+- type: textarea
+  id: experience
+  attributes:
+    label: What happened?
+    description: Include the steps and the result you expected.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: What would make this easier?
+  validations:
+    required: false
+- type: input
+  id: device
+  attributes:
+    label: Device and browser (optional)
+  validations:
+    required: false
