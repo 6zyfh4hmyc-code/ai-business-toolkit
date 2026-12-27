@@ -4,9 +4,15 @@ Build a reusable prompt for a small business in English, العربية or fran�
 
 ![Prompt Studio showing a short video brief for a café in Sétif](docs/studio.webp)
 
+[Open the published version](https://ai-business-toolkit-beta.vercel.app) · [Suggest a feature or report an issue](https://github.com/6zyfh4hmyc-code/ai-business-toolkit/issues/new)
+
+## Build a weekly content calendar on this branch
+
+Open index.html, enter a brief or try the example, then follow **Plan a week**. Choose any start date and personalize the seven suggested ideas. Copy individual prompts or download a CSV with dates, formats, ideas and complete prompts for Excel or Google Sheets. Each language keeps its own edits until the page closes. Export before reloading.
+
 ## Try a 15-second café video
 
-1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and both JavaScript files beside it.
+1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and all three JavaScript files beside it.
 2. Choose **Social → Try an example → Reel**. Change the sample price and hours to your own.
 3. Copy or save the prompt. Paste it into an assistant of your choice and check the result before sharing.
 
