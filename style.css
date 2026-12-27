@@ -50,3 +50,21 @@ footer{padding:22px 0;font-size:13px}
 a{color:var(--violet);white-space:nowrap}
 @media(max-width:940px){#tasks{grid-template-columns:repeat(3,1fr)}.panel{padding:18px}}
 @media(max-width:740px){.grid{grid-template-columns:1fr}.art{display:none}.intro{padding:22px 0}strong{font-size:14px}nav{gap:4px}nav select{padding:5px}#tasks button{flex-direction:column;font-size:13px;padding:8px 2px;gap:4px}#tasks{gap:6px}h2{font-size:18px}#sample{font-size:13px}.pair{flex-wrap:wrap}.pair label{flex-basis:125px}i{flex:none}}
+#jump{display:inline-block;font-size:15px;font-weight:650;margin-top:12px;text-underline-offset:4px}
+#planner{margin-top:20px;scroll-margin:12px}
+#planner>.row{flex-wrap:wrap}
+#planner>label{max-width:230px}
+#export{background:var(--violet);color:var(--paper)}
+button:disabled{opacity:.55;cursor:default}
+#weekHelp,#weekNote{font-size:14px;margin:10px 0}
+#weekNote{color:var(--violet)}
+#days>div{display:grid;grid-template-columns:145px minmax(0,1fr) 165px;align-items:center;gap:18px;border-top:1px solid var(--edge);padding:16px 0}
+time{display:block;font-weight:650}
+#days button{background:var(--tint);color:var(--violet)}
+dialog{width:min(480px,90vw);background:var(--paper);color:var(--ink);border:0;border-radius:16px}
+dialog::backdrop{background:#17143699}
+@media(max-width:740px){
+ #days>div{grid-template-columns:1fr auto;gap:10px}
+ #days textarea{grid-column:1/-1;grid-row:2;min-height:108px}
+ #days button{max-width:132px}
+}

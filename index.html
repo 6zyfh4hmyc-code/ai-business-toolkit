@@ -8,7 +8,7 @@
 <nav><select id="lang" aria-label="Language / اللغة / Langue"><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option></select>
 <button id="theme" aria-label="Theme">◐</button></nav></div></header>
 <main class="wrap">
-<section class="intro"><div><small id="tag"></small><h1 id="title"></h1><p id="sub"></p></div>
+<section class="intro"><div><small id="tag"></small><h1 id="title"></h1><p id="sub"></p><a id="jump" href="#planner"></a></div>
 <div class="art" aria-hidden="true"><b></b><b></b><b>✦</b></div></section>
 <div id="tasks"></div>
 <div class="grid">
@@ -27,8 +27,17 @@
 <div class="actions"><button id="copy"></button><button id="save"></button></div>
 <p id="status" role="status"></p>
 </section></div>
+<section class="panel" id="planner" tabindex="-1">
+<div class="row"><h2 id="weekTitle"></h2><button id="export"></button></div>
+<p id="weekHelp"></p>
+<label><span id="dateLabel"></span><input type="date" id="start" min="0001-01-01" max="9999-12-25" required></label>
+<p id="weekNote" role="status"></p>
+<div id="days"></div>
+</section>
+<dialog id="manual"><label><span id="manualText"></span><textarea rows="8" readonly id="selection"></textarea></label><form method="dialog"><button>OK</button></form></dialog>
 <footer class="row"><span id="privacy"></span><a href="https://github.com/6zyfh4hmyc-code/ai-business-toolkit">GitHub ↗</a></footer>
 </main>
 <script src="templates.js"></script>
+<script src="planner.js"></script>
 <script src="app.js"></script>
 </html>

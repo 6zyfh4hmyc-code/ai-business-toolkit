@@ -35,6 +35,7 @@ const values=()=>fields.map(input=>input.value);
 let lang='en',task=0;
 function render(){
  const data=values();
+ updateReady();
  el('output').textContent=build(lang,task,Number(el('format').value),Number(el('tone').value),data);
  el('status').textContent=data.every(x=>x.trim())?ui[lang].ready:ui[lang].hint;
 }
@@ -92,6 +93,7 @@ function translate(){
  options('tone',settings[lang].slice(4,7),Number(el('tone').value));
  choose(task,Number(el('format').value));
  if(example) fill(sampleData());
+ drawWeek();
 }
 el('lang').onchange=translate;
 el('theme').onclick=()=>document.documentElement.classList.toggle('dark');
@@ -116,6 +118,78 @@ el('save').onclick=()=>{
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([el('output').textContent],{type:'text/plain;charset=utf-8'}));
  link.download='prompt-'+lang+'.txt';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+const draftIdeas=Object.fromEntries(Object.entries(plannerText).map(([key,item])=>[key,item.ideas.slice()]));
+const formats=[0,1,2,1,2,0,0];
+const today=new Date();
+el('start').value=[today.getFullYear(),today.getMonth()+1,today.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+function updateReady(){
+ const complete=values().every(v=>v.trim());
+ el('weekNote').textContent=complete?'':plannerText[lang].missing;
+ el('export').disabled=!complete||!el('start').validity.valid;
+ for(const button of el('days').querySelectorAll('button')) button.disabled=!complete;
+}
+function dailyRow(date,i){
+ const idea=draftIdeas[lang][i].trim()||plannerText[lang].ideas[i];
+ const format=formats[i];
+ const base=build(lang,1,format,Number(el('tone').value),values());
+ const prompt=base+'\n\n'+plannerText[lang].headers[2]+' — '+idea;
+ return [date,templates[lang][1][1+2*format],idea,prompt];
+}
+function drawWeek(){
+ const words=plannerText[lang];
+ for(const [id,key] of Object.entries({jump:'jump',weekTitle:'title',weekHelp:'help',dateLabel:'start',export:'export'})){
+   el(id).textContent=words[key];
+ }
+ const dates=weekDates(el('start').value);
+ el('days').replaceChildren(...dates.map((date,i)=>{
+   const row=document.createElement('div');
+   const meta=document.createElement('div');
+   const day=document.createElement('time');
+   day.dateTime=date;
+   day.textContent=new Intl.DateTimeFormat(lang,{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(date));
+   const format=document.createElement('small');
+   format.textContent=dailyRow(date,i)[1];
+   meta.append(day,format);
+   const input=document.createElement('textarea');
+   input.rows=2;
+   input.dir='auto';
+   input.maxLength=500;
+   input.setAttribute('aria-label',words.headers[2]+' '+date);
+   input.placeholder=words.ideas[i];
+   input.value=draftIdeas[lang][i];
+   input.oninput=()=>{draftIdeas[lang][i]=input.value};
+   const button=document.createElement('button');
+   button.textContent=words.action;
+   button.setAttribute('aria-label',words.action+' '+date);
+   button.onclick=async()=>{
+     const prompt=dailyRow(date,i)[3];
+     try{
+       await navigator.clipboard.writeText(prompt);
+       button.textContent=ui[lang].ok;
+       setTimeout(()=>button.textContent=words.action,1800);
+     }catch{
+       el('manualText').textContent=ui[lang].manual;
+       el('selection').value=prompt;
+       el('manual').showModal();
+       el('selection').select();
+     }
+   };
+   row.append(meta,input,button);
+   return row;
+ }));
+ updateReady();
+}
+el('start').oninput=drawWeek;
+el('export').onclick=()=>{
+ const dates=weekDates(el('start').value);
+ if(!dates.length||!el('start').reportValidity()) return;
+ const rows=[plannerText[lang].headers,...dates.map(dailyRow)];
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([makeCSV(rows)],{type:'text/csv;charset=utf-8'}));
+ link.download='week-'+dates[0]+'-'+lang+'.csv';
  link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 };
