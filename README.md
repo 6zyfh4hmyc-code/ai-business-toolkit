@@ -1,71 +1,40 @@
- AI Business Toolkit 🚀
+# AI Business Toolkit
 
-An open-source collection of AI prompts, practical workflows, and resources designed to help small businesses use artificial intelligence more effectively.
+Build a reusable prompt for a small business in English, العربية or français. Prompt Studio runs locally in a browser, with no sign-in, API key or installation.
 
-🎯 Project Goal
+![Prompt Studio showing a short video brief for a café in Sétif](docs/studio.webp)
 
-The goal of this project is to make AI more accessible to entrepreneurs, developers, and small business owners by providing practical, reusable AI resources.
+## Try a 15-second café video
 
-✨ Features
+1. Download this branch via **Code → Download ZIP**. Extract it and open **index.html** in a browser. Keep the CSS and both JavaScript files beside it.
+2. Choose **Social → Try an example → Reel**. Change the sample price and hours to your own.
+3. Copy or save the prompt. Paste it into an assistant of your choice and check the result before sharing.
 
-* AI-powered product description prompt templates.
-* E-commerce marketing prompts.
-* Social media content creation prompts.
-* Customer support prompt templates.
-* Business automation ideas.
-* Beginner-friendly AI guides.
+The app builds instructions locally. It never calls a model, posts content or executes automations. Reloading clears the form. Remove sensitive details before sharing a prompt.
 
-📁 Project Structure
+**بالعربية** — فكّ الضغط وافتح index.html، اختار العربية ثم «التواصل» و«جرّب مثالًا». عدّل التفاصيل وانسخ البرومبت.
 
-ai-business-toolkit/
-│
-├── README.md
-├── LICENSE
-├── prompts/
-│   ├── product-descriptions.md
-│   ├── marketing.md
-│   └── customer-support.md
-│
-├── workflows/
-│   └── README.md
-│
-└── docs/
-    └── getting-started.md
+**En français** — Décompressez le dossier, ouvrez index.html et choisissez Français. Essayez Réseaux puis Reel et adaptez les faits avant de copier le texte.
 
-🚀 Getting Started
+## What you can build
 
-1. Explore the available prompt collections.
-2. Choose a prompt that matches your business needs.
-3. Customize the instructions for your business.
-4. Use the prompt with your preferred AI assistant.
-5. Share improvements with the community.
+| Task | Formats |
+| --- | --- |
+| Product | Listing, FAQ, taglines |
+| Social | Instagram captions, Reel, carousel |
+| Marketing | Weekly plan, launch, A/B test |
+| Support | Reply, triage, help article |
+| Email | Welcome, offer, follow-up |
+| Automation | Workflow, n8n plan, Make plan |
 
-🤝 Contributions
+[First project](docs/getting-started.md) · [Workflow checklist](workflows/README.md) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
 
-Contributions are welcome!
+## Original Markdown library
 
-You can help by:
+[Products](prompts/product-descriptions.md) · [Social media](prompts/social-media.md) · [Marketing](prompts/marketing.md) · [Support](prompts/customer-support.md) · [Email](prompts/email-marketing.md)
 
-* Adding useful AI prompts.
-* Improving existing templates.
-* Sharing practical automation workflows.
-* Fixing documentation and examples.
+## Development
 
-🛠️ Technologies
+Use Node.js 22 or newer to run `node --test`. The site itself has no build step. Serve the repository root with any static web server or open index.html directly.
 
-* Artificial Intelligence
-* Prompt Engineering
-* Markdown
-* AI Automation
-
-📜 License
-
-This project is licensed under the MIT License.
-
-👨‍💻 Maintainer
-
-GitHub: @6zyfh4hmyc-code
-
-⸻
-
-Building practical AI resources for everyone.
+[MIT license](LICENSE)
