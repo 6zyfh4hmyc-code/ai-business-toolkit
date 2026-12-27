@@ -2,21 +2,21 @@ const ui={
  en:{
  tag:'Small business tools',title:'Prompt Studio',sub:'Choose a task, add the facts and take your prompt to any AI assistant.',
  brief:'Your brief',sample:'Try an example',lf:'Format',clear:'Clear fields',result:'Your prompt',live:'Live',
- copy:'Copy prompt',save:'Save .txt',privacy:'Your inputs stay on this device.',theme:'Change theme',
+ copy:'Copy prompt',save:'Save .txt',privacy:'Your inputs stay on this device. The live site uses Vercel Web Analytics for visits.',theme:'Change theme',
  hint:'Replace the brackets before using your prompt.',ready:'Paste into your AI assistant and review its answer.',ok:'Copied!',manual:'Text selected. Use your device’s Copy command.',
  demo:['Louz Café, Sétif','Students near campus','Iced latte for 350 DZD, available weekdays from 2 to 5 pm.']
  },
  ar:{
  tag:'أدوات للمشاريع الصغيرة',title:'استوديو البرومبتات',sub:'اختار المهمة وعمّر الخانات، ثم انسخ البرومبت لأي مساعد ذكاء اصطناعي.',
  brief:'تفاصيل مشروعك',sample:'جرّب مثالًا',lf:'الصيغة',clear:'مسح الحقول',result:'البرومبت تاعك',live:'مباشر',
- copy:'نسخ البرومبت',save:'حفظ .txt',privacy:'المعلومات اللي تدخلها تبقى في جهازك.',theme:'تغيير المظهر',
+ copy:'نسخ البرومبت',save:'حفظ .txt',privacy:'معلوماتك تبقى في جهازك. الموقع يستعمل Vercel Web Analytics لحساب الزيارات.',theme:'تغيير المظهر',
  hint:'عوّض الكلمات بين المعقوفات بمعلومات مشروعك قبل الاستعمال.',ready:'الصق البرومبت في مساعدك وراجع الإجابة.',ok:'تم النسخ!',manual:'تم تحديد النص. اختار نسخ من جهازك.',
  demo:['مقهى لوز، سطيف','طلبة الجامعة القريبة','لاتيه مثلّج بـ 350 دج، من 2 حتى 5 مساءً خلال أيام الأسبوع الدراسي.']
  },
  fr:{
  tag:'Outils pour petites entreprises',title:'Studio de prompts',sub:'Choisissez une tâche, précisez les faits et copiez le prompt dans votre assistant IA.',
  brief:'Votre projet',sample:'Voir un exemple',lf:'Format',clear:'Effacer les champs',result:'Votre prompt',live:'En direct',
- copy:'Copier le prompt',save:'Fichier .txt',privacy:'Vos saisies restent sur cet appareil.',theme:'Changer de thème',
+ copy:'Copier le prompt',save:'Fichier .txt',privacy:'Vos saisies restent sur cet appareil. Le site utilise Vercel Web Analytics pour compter les visites.',theme:'Changer de thème',
  hint:'Remplacez les champs entre crochets avant utilisation.',ready:'Collez le prompt dans votre assistant IA et vérifiez la réponse.',ok:'Copié !',manual:'Texte sélectionné. Utilisez la commande Copier.',
  demo:['Café Louz, Sétif','Étudiants du campus voisin','Latte glacé à 350 DZD en semaine de 14 h à 17 h.']
  }
@@ -396,3 +396,12 @@ const preferred=Object.hasOwn(ui,requested)?requested:navigator.language.split('
 
 el('lang').value=Object.hasOwn(ui,preferred)?preferred:'en';
 translate();
+
+// Only the public site counts visits. Never send user inputs as events.
+if(location.origin==='https://ai-business-toolkit-beta.vercel.app'){
+ window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+ const analytics=document.createElement('script');
+ analytics.src='/_vercel/insights/script.js';
+ analytics.defer=true;
+ document.head.append(analytics);
+}
